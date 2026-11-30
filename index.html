@@ -6,6 +6,7 @@
   <meta name="description" content="GameShop — учебный интернет-магазин лицензионных цифровых ключей для компьютерных игр: Minecraft, Terraria, GTA V и других хитов.">
   <title>Главная — Магазин видеоигр GameShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -45,16 +46,29 @@
 
   <main>
     <section class="hero">
-      <h1>Магазин видеоигр GameShop</h1>
-      <p>
-        Добро пожаловать в учебный интернет-магазин лицензионных видеоигр.
-        Здесь собраны мировые хиты: Minecraft, Terraria, Grand Theft Auto V и многие другие.
-        Моментальная цифровая доставка ключей на E-mail сразу после оформления заказа.
-      </p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="catalog.html">Перейти в каталог игр</a>
-        <a class="button button--secondary" href="#popular">Смотреть популярное</a>
+      <div class="hero__content">
+        <h1>Магазин видеоигр GameShop</h1>
+        <p>
+          Добро пожаловать в учебный интернет-магазин лицензионных видеоигр.
+          Здесь собраны мировые хиты: Minecraft, Terraria, Grand Theft Auto V и многие другие.
+          Моментальная цифровая доставка ключей на E-mail сразу после оформления заказа.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html">Перейти в каталог игр</a>
+          <a class="button button--secondary" href="#popular">Смотреть популярное</a>
+        </div>
       </div>
+      <picture class="hero__picture">
+        <source media="(min-width: 1200px)" srcset="images/hero-desktop.jpg">
+        <source media="(min-width: 768px)" srcset="images/hero-tablet.jpg">
+        <img
+          src="images/hero-mobile.jpg"
+          alt="Каталог лицензионных игр GameShop"
+          width="640"
+          height="360"
+          class="hero__image"
+        >
+      </picture>
     </section>
 
     <section class="section" id="advantages">
@@ -87,7 +101,20 @@
         <article class="product-card product-card--featured">
           <span class="product-card__badge product-card__badge--hit">Хит продаж</span>
           <div class="product-card__image-wrapper">
-            <img class="product-card__image" src="images/minecraft.jpg" alt="Обложка игры Minecraft Dungeons" width="300" height="180" loading="lazy">
+            <img
+              class="product-card__image"
+              src="images/product-1-640.jpg"
+              srcset="images/product-1-480.jpg 480w,
+                      images/product-1-640.jpg 640w,
+                      images/product-1-960.jpg 960w"
+              sizes="(max-width: 639px) 100vw,
+                     (max-width: 1023px) 50vw,
+                     33vw"
+              alt="Обложка игры Minecraft Dungeons"
+              width="640"
+              height="360"
+              loading="lazy"
+            >
           </div>
           <h3 class="product-card__title">Minecraft Dungeons</h3>
           <p class="product-card__description">Экшен-RPG во вселенной Minecraft: зачистка подземелий, артефакты и кооператив.</p>

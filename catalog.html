@@ -6,6 +6,7 @@
   <meta name="description" content="Каталог товаров учебного интернет-магазина: компьютеры, комплектующие, периферия и аксессуары.">
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -119,7 +120,20 @@
           <article class="product-card product-card--featured">
             <span class="product-card__badge product-card__badge--hit">Хит</span>
             <div class="product-card__image-wrapper">
-              <img class="product-card__image" src="images/minecraft.jpg" alt="Minecraft Dungeons" width="300" height="180" loading="lazy">
+              <img
+                class="product-card__image"
+                src="images/product-1-640.jpg"
+                srcset="images/product-1-480.jpg 480w,
+                        images/product-1-640.jpg 640w,
+                        images/product-1-960.jpg 960w"
+                sizes="(max-width: 639px) 100vw,
+                       (max-width: 1023px) 50vw,
+                       33vw"
+                alt="Minecraft Dungeons"
+                width="640"
+                height="360"
+                loading="lazy"
+              >
             </div>
             <h3 class="product-card__title">Minecraft Dungeons</h3>
             <p class="product-card__description">Экшен-RPG во вселенной Minecraft: зачистка подземелий, артефакты и кооператив.</p>

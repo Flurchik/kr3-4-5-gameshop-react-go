@@ -1,0 +1,589 @@
+/*
+  Адаптивные стили для контрольной работы №3.
+  Подход: Mobile First.
+  Базовые стили рассчитаны на мобильный экран.
+  Расширения добавляются через min-width медиазапросы.
+*/
+
+/* ===============================
+   1. Сброс и базовые адаптивные правила
+   =============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video,
+picture {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ===============================
+   2. Адаптация контейнеров и отступов
+   =============================== */
+header,
+main,
+footer {
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.container,
+.main,
+.section,
+.breadcrumbs,
+.aside-info,
+.success-message {
+  width: min(100%, var(--container-width, 1100px));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(8px, 2vw, 24px);
+}
+
+/* ===============================
+   3. Адаптация шапки и навигации (Mobile First)
+   =============================== */
+.site-header {
+  position: static;
+  padding: 8px 12px;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+}
+
+.site-header__logo {
+  text-align: center;
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__item {
+  width: 100%;
+}
+
+.site-nav__link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 10px 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Начиная с 768px (планшет и desktop): перестраиваем меню в строку и закрепляем шапку */
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 6px var(--space-md);
+  }
+
+  .site-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .site-header__logo {
+    text-align: left;
+    font-size: 18px;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px 8px;
+    width: auto;
+  }
+
+  .site-nav__item {
+    width: auto;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    width: auto;
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+/* ===============================
+   4. Адаптация Hero-блока (Mobile First)
+   =============================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+  padding: clamp(20px, 4vw, 36px) clamp(16px, 3vw, 28px);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-sm, 12px);
+}
+
+.hero h1,
+.hero__title {
+  font-size: clamp(24px, 5.5vw, 42px);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+.hero p,
+.hero__description {
+  font-size: clamp(14px, 2.2vw, 16px);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hero__actions .button {
+  width: 100%;
+  text-align: center;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__picture {
+  display: block;
+  width: 100%;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md, 8px);
+  margin-inline: auto;
+  border: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 480px);
+    gap: var(--space-xl, 32px);
+  }
+}
+
+/* ===============================
+   5. Адаптация сетки карточек товаров (Mobile First)
+   =============================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 180px;
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.product-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-card__actions .button {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 540px) {
+  .product-card__actions {
+    flex-direction: row;
+  }
+  .product-card__actions .button {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Преимущества и контакты */
+.advantages-grid,
+.contacts-grid,
+.reviews-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .advantages-grid,
+  .contacts-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .advantages-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .contacts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   6. Адаптация каталога и бокового фильтра (Mobile First)
+   =============================== */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-md, 16px);
+}
+
+.catalog-filters {
+  position: static;
+  top: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filters-form input,
+.filters-form select,
+.filters-form button {
+  min-height: 44px;
+}
+
+.filters-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filters-form__actions .button {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 480px) {
+  .filters-form__actions {
+    flex-direction: row;
+  }
+  .filters-form__actions .button {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    gap: var(--space-xl, 32px);
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 80px;
+    z-index: 10;
+  }
+}
+
+/* ===============================
+   7. Адаптация карточки товара (Product detail)
+   =============================== */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.product-detail__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 240px;
+}
+
+.product-detail__image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.product-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-detail__actions .button {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 600px) {
+  .product-detail__actions {
+    flex-direction: row;
+  }
+  .product-detail__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-xl, 32px);
+  }
+}
+
+/* ===============================
+   8. Адаптация таблиц (Mobile First)
+   =============================== */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: var(--space-md, 16px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+}
+
+.product-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  margin: 0;
+  border: none;
+}
+
+.product-table th,
+.product-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+}
+
+/* ===============================
+   9. Адаптация формы заявки и заказа (Mobile First)
+   =============================== */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+}
+
+.order-form {
+  display: grid;
+  gap: var(--space-md, 16px);
+}
+
+.order-form__field {
+  display: grid;
+  gap: var(--space-xs, 6px);
+  margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__textarea,
+.order-form__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-form__actions .button {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 540px) {
+  .order-form__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  .order-form__actions .button {
+    width: auto;
+    flex: 1 1 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--wide,
+  .order-form__field:has(textarea),
+  .order-form__field--checkbox,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .order-layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  }
+}
+
+/* ===============================
+   10. Адаптация модального окна и диалогов
+   =============================== */
+.order-dialog {
+  width: min(calc(100% - 24px), 560px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: clamp(16px, 4vw, 28px);
+}
+
+/* ===============================
+   11. Фиксированная кнопка «Наверх»
+   =============================== */
+.scroll-top,
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .scroll-top,
+  .back-to-top {
+    right: 28px;
+    bottom: 28px;
+  }
+}
