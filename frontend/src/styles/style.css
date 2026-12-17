@@ -102,15 +102,17 @@ a:focus-visible {
 .button--primary:hover,
 .button--primary:focus {
   color: var(--color-white);
-  background-color: var(--color-success);
+  background-color: #6d28d9;
+  border-color: #6d28d9;
   text-decoration: none;
-  box-shadow: 0 8px 24px var(--color-success, 0.5);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
   transform: translateY(-2px);
 }
 
 .button:active,
 .button--primary:active {
-  background-color: #002c60;
+  background-color: #5b21b6;
+  border-color: #5b21b6;
   color: var(--color-white);
 }
 
@@ -125,14 +127,16 @@ a:focus-visible {
 .button--secondary:hover,
 .button--secondary:focus {
   color: var(--color-white);
-  background-color: var(--color-danger);
+  background-color: #7c3aed;
+  border-color: #7c3aed;
   text-decoration: none;
-  box-shadow: 0 8px 24px var(--color-danger, 0.5);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
   transform: translateY(-2px);
 }
 
 .button--secondary:active {
-  background-color: var(--color-primary-dark);
+  background-color: #5b21b6;
+  border-color: #5b21b6;
   color: var(--color-white);
 }
 
@@ -158,6 +162,7 @@ a:focus-visible {
   color: var(--color-primary);
 }
 
+.breadcrumbs__link + .breadcrumbs__link::before,
 .breadcrumbs__current::before {
   content: " / ";
   color: var(--color-muted);
@@ -327,31 +332,19 @@ a:focus-visible {
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-.product-card:hover {
-  border-color: var(--color-danger);
-  box-shadow: 0 8px 24px var(--color-danger);
-  background-color: color-mix(in srgb, var(--color-danger) 50%, transparent);
-  transform: translateY(-8px);
-}
-
 .product-card:focus-within {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
 }
 
 .product-card--featured {
-  border-color: var(--color-primary);
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, var(--color-surface) 100%);
+  border-color: rgba(139, 92, 246, 0.4);
 }
 
-.product-card--discount {
-  border-color: var(--color-danger);
-  background: linear-gradient(180deg, rgba(244, 63, 94, 0.06) 0%, var(--color-surface) 100%);
-}
-
+.product-card--discount,
 .product-card--new {
-  border-color: var(--color-success);
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--color-surface) 100%);
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
 }
 
 /* Бейджи товара: position absolute внутри карточки */
@@ -429,7 +422,7 @@ a:focus-visible {
 }
 
 .product-card__price--discount {
-  color: var(--color-danger);
+  color: var(--color-primary-light, #c4b5fd);
 }
 
 .product-card__old-price {
@@ -509,7 +502,7 @@ a:focus-visible {
   padding: 0 var(--space-xs);
 }
 
-.filters-form label {
+.filters-form label:not(.filters-form__option) {
   display: block;
   margin-bottom: var(--space-xs);
   font-size: 14px;
@@ -522,7 +515,7 @@ a:focus-visible {
   padding: 8px 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: #121420;
+  background-color: var(--color-input-bg, #121420);
   color: var(--color-text);
   font: inherit;
   font-size: 14px;
@@ -884,7 +877,7 @@ a:focus-visible {
   padding: 10px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: #121420;
+  background-color: var(--color-input-bg, #121420);
   color: var(--color-text);
   font: inherit;
   font-size: 14px;

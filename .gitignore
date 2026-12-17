@@ -15,3 +15,13 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+
+# Node.js / Vite
+node_modules/
+dist/
+
+# Исполняемые файлы и служебные/резервные директории
+*.exe
+GEMINI.md
+backup-kr3-kr4-html/
+
