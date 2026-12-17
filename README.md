@@ -252,3 +252,7 @@ kr3-responsive-shop/
    npm run dev
    ```
    Сайт откроется на `http://localhost:5173` (запросы `/api/*` автоматически проксируются на `:8080`).
+
+## Ссылка на сайт
+
+- **GitHub Pages (фронтенд):** https://flurchik.github.io/kr3-4-5-gameshop-react-go/
